@@ -64,40 +64,51 @@ class PacketManager:
         cls._check_extra_keys(pack)
         cls._check_pack_command(pack['command'])
     
-    
+    # удалил из-за перехода на gRPC, туда принимается словарь.
     #----------- перевод пакета в байты и обратно -----------
-    @classmethod
-    def _dict_to_bytes(cls, msg: dict) -> bytes:
-        """
-        Переводит словарь в байты для передачи между сокетами
+    # @classmethod
+    # def _dict_to_bytes(cls, msg: dict) -> bytes:
+    #     """
+    #     Переводит словарь в байты для передачи между сокетами
         
-        Args:
-            msg (dict): пакет для передачи
+    #     Args:
+    #         msg (dict): пакет для передачи
         
-        Returns:
-            bytes: байты для передачи
-        """
-        cls._validate_pack(msg)
-        return json.dumps(msg).encode('utf-8')
+    #     Returns:
+    #         bytes: байты для передачи
+    #     """
+    #     cls._validate_pack(msg)
+    #     return json.dumps(msg).encode('utf-8')
     
-    @staticmethod
-    def _bytes_to_dict(bytes_msg: bytes) -> dict:
-        """
-        Переводит пакет байтов в словарь
+    # @staticmethod
+    # def _bytes_to_dict(bytes_msg: bytes) -> dict:
+    #     """
+    #     Переводит пакет байтов в словарь
         
-        Args:
-            bytes_msg (bytes): полученные байты
+    #     Args:
+    #         bytes_msg (bytes): полученные байты
             
-        Returns:
-            dict: полученный пакет в виде словаря
-        """
-        msg = bytes_msg.decode('utf-8')
-        msg_json_dict = json.loads(msg)
-        return msg_json_dict
+    #     Returns:
+    #         dict: полученный пакет в виде словаря
+    #     """
+    #     msg = bytes_msg.decode('utf-8')
+    #     msg_json_dict = json.loads(msg)
+    #     return msg_json_dict
     
     #----------- создание пакета -----------
     @staticmethod
     def _validate_arguments(version: int, tg_id: str, command: str, args: dict):
+        """_summry_
+
+        Args:
+            version (int): версия программы
+            tg_id (str): айди владельца устройства в тг
+            command (str): команда
+            args (dict): аргументы к команде
+
+        Raises:
+            TypeError: тип переменной не подошел
+        """
         expected_types = {
             'version': (version, int),
             'tg_id': (tg_id, str),
@@ -120,5 +131,5 @@ class PacketManager:
         return pack
         
     @classmethod
-    def build_packet(cls, tg_id: str, command: str, args: dict | None, version: int = 1):
-        return cls._dict_to_bytes(cls._fill_packet(version, tg_id, command, args))
+    def build_packet(cls, tg_id: str, command: str, args: dict, version: int = 1):
+        return cls._fill_packet(version, tg_id, command, args)

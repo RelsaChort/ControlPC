@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+service CommandService {
+    rpc CheckCommand(Command) returns (Response);
+}
+message Command {
+    int32 version = 1;
+    string tg_id = 2;
+    string command = 3;
+    map<string, string> args = 4;
+}
+message Response {
+    string result = 1;
+}
